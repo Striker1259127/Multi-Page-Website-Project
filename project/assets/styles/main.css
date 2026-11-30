@@ -17,22 +17,50 @@ body {
   text-align: justify;
 }
 
-.topnav {
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background: linear-gradient(to right, #ff914d, #e28246);
+  margin-top: -10px;
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+nav ul {
   display: flex;
   flex-direction: column;
+  flex: 0 0 100%;
+  box-sizing: border-box;
   align-items: center;
   list-style: none;
   background: linear-gradient(to right, #ff914d, #e28246);
   overflow: hidden;
-  margin-top: -10px;
-  margin-left: -40px;
-  margin-right: -40px;
+  margin-top: 0;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
   font-family: "Inter", sans-serif;
   font-weight: 600;
 }
+
+nav.minimized {
+  height: 65px;
+}
+
+ul.hidden {
+  transform: translateY(-400px) scaleY(0);
+}
+
+.topnav li {
+  width: 100%;
+}
+
         
 .topnav a {
-  float: left;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
   color: #ffffff;
   text-align: left;
   padding: 14px 25px;
@@ -41,11 +69,26 @@ body {
   transition: background-color 0.5s ease, color 0.5s ease;
     }
 .topnav a:hover {
-  padding-left: 500px;
-  padding-right: 500px;
   background-color: #ffffff;
   color: #183149;
-  transition: all 0.6s ease-in-out;
+  transition: background-color 0.6s ease-in-out, color 0.6s ease-in-out;
+}
+
+a.Hamburger-Toggle {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  flex-shrink: 0;
+  padding: 2px;
+  margin: 2px;
+}
+
+span.bar {
+  display: inline-block;
+  width: 35px;
+  height: 5px;
+  background-color: #000000;
+  margin: 3px 0;
 }
 
 main {
