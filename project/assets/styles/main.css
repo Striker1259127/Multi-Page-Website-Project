@@ -12,6 +12,10 @@
   font-style: normal;
 }
 
+header.main {
+
+}
+
 body {
   background-color: #ececec;
   text-align: justify;
@@ -31,25 +35,27 @@ nav ul {
   display: flex;
   flex-direction: column;
   flex: 0 0 100%;
-  box-sizing: border-box;
-  align-items: center;
-  list-style: none;
-  background: linear-gradient(to right, #ff914d, #e28246);
+  max-height: 400px;
   overflow: hidden;
-  margin-top: 0;
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: 0;
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  transition: max-height 0.5s ease, opacity 0.5s ease;
+}
+
+nav ul.hidden {
+  display: none;
 }
 
 nav.minimized {
-  height: 65px;
+  height: auto;
+  min-height: 65px;
 }
 
-ul.hidden {
-  transform: translateY(-400px) scaleY(0);
+a.logo {
+  text-indent: -1000px;
+  background-image: url(url(../images/images-removebg-preview-icon.png));
 }
 
 .topnav li {
