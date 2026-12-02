@@ -22,6 +22,7 @@ body {
 }
 
 nav {
+  position: relative;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -45,7 +46,8 @@ nav ul {
 }
 
 nav ul.hidden {
-  display: none;
+  max-height: 0;
+  opacity: 0;
 }
 
 nav.minimized {
@@ -54,8 +56,29 @@ nav.minimized {
 }
 
 a.logo {
-  text-indent: -1000px;
-  background-image: url(url(../images/images-removebg-preview-icon.png));
+  z-index: 11;
+  display: inline-block;
+  background-image: url("../images/images-removebg-preview-icon.png");
+  width: 55px;
+  height: 55px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 5px 10px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  overflow: hidden;
+  text-indent: -9999px;
+  transition: padding-left 0.3s ease-in-out,
+              font-size 0.3s ease-in-out,
+              color 0.3s ease-in-out;
+}
+
+a.logo:hover {
+  font-size: 10px;
+  color: #183149;
+  padding-left: 20px;
 }
 
 .topnav li {
@@ -81,32 +104,43 @@ a.logo {
 }
 
 a.Hamburger-Toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 47px;
+  height: 45px;
   display: flex;
   flex-direction: column;
-  flex: 0 0 100%;
-  flex-shrink: 0;
-  padding: 2px;
-  margin: 2px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background-color: #ff914d;
+  border-radius: 4px;
 }
 
 span.bar {
   display: inline-block;
+  flex-shrink: 0;
   width: 35px;
   height: 5px;
   background-color: #000000;
   margin: 3px 0;
 }
 
+
+
 main {
   color: #183149;
-  padding-left: 160px;
-  padding-right: 160px;
+  padding-left: clamp(16px, 13.333vw, 160px);
+  padding-right: clamp(16px, 13.333vw, 160px);
 }
 
 footer {
   color: #183149;
-  padding-left: 160px;
-  padding-right: 160px;
+  padding-left: clamp(16px, 13.333vw, 160px);
+  padding-right: clamp(16px, 13.333vw, 160px);
 }
 
 footer {
@@ -131,12 +165,12 @@ h1, h2 {
 
 h1 {
     text-align: center;
-    font-size: 90px;
+    font-size: clamp(16px, 5vw, 90px);
 }
 
 h2 {
     text-align: center;
-    font-size: 50px;
+    font-size: clamp(20px, 4.167vw, 50px);
 }
 
 
@@ -145,7 +179,7 @@ p {
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
-  font-size: 30px;
+  font-size: clamp(16px, 2.5vw, 30px);
   color: #183149;
 }
 
@@ -172,7 +206,7 @@ dl dt {
   font-weight: 400;
   font-style: normal;
   color: #183149;
-  font-size: 40px;
+  font-size: clamp(20px, 3.333vw, 40px);
 }
 
 dd {
@@ -180,15 +214,15 @@ dd {
   font-weight: 400;
   font-style: normal;
   color: #183149;
-  font-size: 30px;
+  font-size: clamp(16px, 2.5vw, 30px);
 }
 
 figure{
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top : 20px;
-  padding-bottom : 20px;
+  padding-top: clamp(10px, 1.667vw, 20px);
+  padding-bottom: clamp(10px, 1.667vw, 20px);
   margin-left: auto;
   margin-right: auto;
   width: 50%;
@@ -217,7 +251,13 @@ ol li {
   font-weight: 400;
   font-style: normal;
   color: #183149;
-  font-size: 30px;
+  font-size: clamp(16px, 2.5vw, 30px);
+}
+
+ul.resource-tags {
+  font-size: clamp(14px, 2.25vw, 30px);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .resources-bottom {
@@ -225,6 +265,6 @@ ol li {
   font-weight: 400;
   font-size: 50px;
   text-align: center;
-  padding-top: 60px;
-  padding-bottom: 60px;
+  padding-top: clamp(30px, 5vw, 60px);
+  padding-bottom: clamp(30px, 5vw, 60px);
 }
