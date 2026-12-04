@@ -12,10 +12,6 @@
   font-style: normal;
 }
 
-header.main {
-
-}
-
 body {
   background-color: #ececec;
   text-align: justify;
@@ -225,13 +221,9 @@ figure{
   padding-bottom: clamp(10px, 1.667vw, 20px);
   margin-left: auto;
   margin-right: auto;
-  width: 50%;
 }
 
 img {
-  display: block;
-  margin-left: -30px;
-  margin-right: auto;
   width: min(90vw, 800px);
   max-width: 800px;
   height: auto;
@@ -244,6 +236,7 @@ img {
   font-style: normal;
   color: #183149;
   font-size: 40px;
+  font-size: clamp(16px, 5vw, 90px);
 }
 
 ol li {
@@ -254,7 +247,7 @@ ol li {
   font-size: clamp(16px, 2.5vw, 30px);
 }
 
-ul.resource-tags {
+ul li {
   font-size: clamp(14px, 2.25vw, 30px);
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -267,4 +260,11 @@ ul.resource-tags {
   text-align: center;
   padding-top: clamp(30px, 5vw, 60px);
   padding-bottom: clamp(30px, 5vw, 60px);
+}
+
+.offset-figcaption {
+  position: relative;
+  text-align: center;
+  top: 5px;
+  font-size: clamp(14px, 1.5vw, 18px);
 }
