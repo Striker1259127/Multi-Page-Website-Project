@@ -268,3 +268,11 @@ ul li {
   top: 5px;
   font-size: clamp(14px, 1.5vw, 18px);
 }
+
+.foota {
+  color: #183149
+}
+
+.foota:hover {
+  color: #ffffff;
+}
